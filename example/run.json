@@ -1,0 +1,27 @@
+{
+  "network": "testnet",
+  "started": "2026-12-24T15:28:36.587Z",
+  "transactions": {
+    "make the treasury 2 of 3": "36f597e028556d4421390baf904af233b40bbd029e4fffff56b5a775210a4797",
+    "deploy the vault": "239df6e8b244d928f41b9ebd24e8418502eb721678a7e0ae4b11abb6f39c66e7",
+    "deposit through the guard": "7ff0706e0cad53119df4ef8d22f178e6194baace5d0dafb5c6a5d3ddc6025488",
+    "replace the code": "f20d02f7a06aca8f9470ff654484a73c064bbb8e0717ad7c596211cf25b44c97",
+    "deposit the usual way": "2df9cfba99a7b1db7a0b4d35b01de13aa4f56ae22013a53cb78cef089b360fdb",
+    "sealed deposit, refused on the ledger": "c3c145818791fc43b80d7c62603f748f7ccabfed742034927b331d5b8c697da1",
+    "whole transaction, refused": "d6d3b22b436f947fa26152a7109301404aa8158fcca3f99227c9d2988e4b8c99"
+  },
+  "refusals": {
+    "one signature of two": "HostError: Error(Auth, InvalidAction)"
+  },
+  "vault": "CCBVFOHSUKJFNH2CETRYCKCW4OSVSW26HGCMDNZGDHESM7C7C47FKHLD",
+  "treasury": "GAXD2TJX7UFFZKXMSEIKWFC6OUTW7WD5JPNVEVDT74XGLFABVXD4XV25",
+  "checks": {
+    "the owners saw the most the treasury can spend": true,
+    "the sealed deposit worked while the code was the same": true,
+    "the usual signatures ran the replaced code": true,
+    "the tool saw the change before anything was sent": true,
+    "the network refused the sealed deposit because the code changed": true,
+    "a whole transaction signed before the change is refused too": true,
+    "the refused deposits moved nothing but the network fee": true
+  }
+}
