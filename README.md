@@ -1,6 +1,6 @@
 # Void If Altered
 
-**For people who share control of a treasury, and for the agent that prepares their transactions.** On Stellar, a signature on a contract call covers the contract's address, the function and the arguments. It does not cover the contract's code. If the code is replaced while signatures are still being collected, the same signatures run code nobody read. Void If Altered ties a signature to the code that was there when the request was made. If the code changes, the signature is worthless.
+**For people who share control of a treasury, and for the agent that prepares their transactions.** On Stellar, a signature on a contract call covers the contract's address, the function and the arguments. It does not cover the contract's code. If the code is replaced while signatures are still being collected, the same signatures run code nobody read. Void If Altered ties a signature to the code that was there when the request was made. If the code changes, the signature stops working.
 
 ![Two owners sign a request. The contract code is replaced. The request is void, and 10 XLM stays in the treasury.](docs/card.png)
 
@@ -17,6 +17,8 @@ The demo shows it with one treasury, two owners and one deposit of 10 XLM. The o
 You need Node 22.12 or newer. No wallet, no Rust, no keys: the demo makes throwaway testnet accounts.
 
 ```sh
+git clone https://github.com/Driedsandwich/void-if-altered.git
+cd void-if-altered
 npm ci
 npm run demo
 ```
@@ -61,11 +63,11 @@ The guard is one small contract with no owner, no storage and no way to upgrade 
 
 The check happens inside the transaction, not before it. A tool that looks at the code before signing cannot help once the signature has left your hands.
 
-The rules and the five properties the tests check are in [docs/SPEC.md](docs/SPEC.md).
+The rules and five properties that must always hold are in [docs/SPEC.md](docs/SPEC.md). The contract tests `invariant_1` to `invariant_5` check them one by one.
 
 ## What it builds on
 
-Since Protocol 23 a Stellar contract can ask which code another contract runs ([CAP-68](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0068.md)). The guard is built on that. The gap between approving and executing is known elsewhere too: a draft for Ethereum, [EIP-8298](https://eips.ethereum.org/EIPS/eip-8298), says that an authorization given in advance should name the expected code hash. Void If Altered turns the idea into a tool for signatures that are collected one by one on Stellar, and it works with target contracts as they are.
+Since Protocol 23 a Stellar contract can ask which code another contract runs ([CAP-68](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0068.md)). The guard is built on that. The gap between approving and executing is known elsewhere too: a draft for Ethereum, [EIP-8298](https://eips.ethereum.org/EIPS/eip-8298), says that whoever approves in advance the adoption of another contract's code should name the expected code hash. Void If Altered applies that idea to contract calls on Stellar, for signatures that are collected one by one, and it works with target contracts as they are.
 
 ## When you need it, and when you do not
 
@@ -75,7 +77,7 @@ You do not need it when you sign a whole transaction yourself. That transaction 
 
 ## For AI agents
 
-Every command prints JSON and is also a tool over the Model Context Protocol:
+Every command except the demo prints JSON and is also a tool over the Model Context Protocol. Add this to the MCP settings of your agent, with the full path to `cli/main.mjs` if it does not start in this folder:
 
 ```json
 { "mcpServers": { "void-if-altered": { "command": "node", "args": ["cli/main.mjs", "mcp"] } } }
