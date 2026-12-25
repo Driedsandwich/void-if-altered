@@ -26,7 +26,7 @@ One contract with no owner, no storage and no upgrade function.
 Errors: `CodeChanged = 1`, `NotPinned = 2`, `LimitBroken = 3`.
 
 ## Tool
-A *request* is one unsigned or signed authorization entry for `call`, as base64 text. Everything the tool shows is decoded from the entry itself; there is no separate description that could disagree with it.
+A *request* is one unsigned or signed authorization entry for `call`, as base64 text. The call, the pins, the limits, the expiry and the signatures are decoded from the entry itself; there is no separate description that could disagree with it. The code that runs now, the token symbols and the time left are read from the network.
 
 - `seal(tx, hours = 24, slack_percent = 0) -> request`. `tx` is an unsigned transaction with one contract call, from any tool or website.
   - The call is simulated. The signer is the one address whose authorization it needs; none or more than one is an error.

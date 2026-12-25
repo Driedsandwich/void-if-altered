@@ -126,7 +126,7 @@ function instances({ transactionData }, target) {
   return [...new Set([target, ...found])];
 }
 
-/** What each token reports about the signer, added up. The guard measures real balances, so a false report is refused. */
+/** What each token reports about the signer, added up. The guard compares these limits with real balances, not with reports. */
 function netChanges(events, signer) {
   const changes = new Map();
   for (const { event } of events) {

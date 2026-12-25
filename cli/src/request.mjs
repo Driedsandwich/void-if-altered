@@ -64,7 +64,7 @@ function signatures(value) {
   return scValToNative(value).map((one) => ({ publicKey: StrKey.encodeEd25519PublicKey(one.public_key), signature: hex(one.signature) }));
 }
 
-/** The 32 bytes every signer signs. They change if anything in the request changes. */
+/** The 32 bytes every signer signs. They cover the call, the pins, the limits and the expiry, but not the signatures already added. */
 export function payload({ entry, expiresAtLedger }, networkPassphrase) {
   return hash(buildAuthorizationEntryPreimage(entry, expiresAtLedger, networkPassphrase).toXdr());
 }
