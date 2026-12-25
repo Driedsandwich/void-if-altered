@@ -63,6 +63,10 @@ The check happens inside the transaction, not before it. A tool that looks at th
 
 The rules and the five properties the tests check are in [docs/SPEC.md](docs/SPEC.md).
 
+## What it builds on
+
+Since Protocol 23 a Stellar contract can ask which code another contract runs ([CAP-68](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0068.md)). The guard is built on that. The gap between approving and executing is known elsewhere too: a draft for Ethereum, [EIP-8298](https://eips.ethereum.org/EIPS/eip-8298), says that an authorization given in advance should name the expected code hash. Void If Altered turns the idea into a tool for signatures that are collected one by one on Stellar, and it works with target contracts as they are.
+
 ## When you need it, and when you do not
 
 You need it when signatures are collected apart from the transaction: several owners over hours or days, or one party signing what another will send. Stellar calls these authorization entries.
