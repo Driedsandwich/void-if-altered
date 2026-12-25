@@ -78,9 +78,13 @@ The guard does its checks inside the transaction, so they still hold after a sig
 
 The rules and five properties that must always hold are in [docs/SPEC.md](docs/SPEC.md). The contract tests `invariant_1` to `invariant_5` check them one by one.
 
-## What it builds on
+## Close to this
 
-Since Protocol 23 a Stellar contract can ask which code another contract runs ([CAP-68](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0068.md)). The guard is built on that. The gap between approving and executing is known elsewhere too: a draft for Ethereum, [EIP-8298](https://eips.ethereum.org/EIPS/eip-8298), says that if you approve in advance that another contract's code will be adopted, you should name the hash of the code you expect. Void If Altered applies that idea to contract calls on Stellar, for signatures that are collected one by one, and it works with target contracts as they are.
+It builds on [CAP-68](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0068.md), which since Protocol 23 lets a Stellar contract ask which code another contract runs, and which names pinning that code as a use. Two other Stellar projects from December 2026 also check the code inside the transaction. [CODEPIN](https://github.com/karagozemin/CODEPIN) ties a signature to the code of the contract it calls. [Ancla](https://github.com/Psybre/Ancla) is a smart account that refuses a call when the code behind it has changed.
+
+Void If Altered records every contract that the simulated call touches, checks them all before and after the call, and caps what the signer can lose.
+
+An Ethereum draft, [EIP-8298](https://eips.ethereum.org/EIPS/eip-8298), makes a related point: if you approve in advance that another contract's code will be adopted, name the hash of the code you expect.
 
 ## When you need it, and when you do not
 
