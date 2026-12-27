@@ -4,7 +4,7 @@
 
 ![Two owners sign a request. The contract code is replaced. The request is void, and 10 XLM stays in the treasury.](docs/card.png)
 
-The demo shows it with a treasury that needs two of its three owners, and a deposit of 10 XLM into a vault. Two owners sign the deposit, and then the vault's admin replaces the code. The links are from an earlier run of the same demo:
+The demo shows it with a treasury that needs two of its three owners, and a deposit of 10 XLM into a vault. Two owners sign the deposit, and then the vault's admin replaces the code. The links are from an earlier run of the same demo, and the explorer shows `CodeChanged` as contract error 1:
 
 | The same deposit, sent after the code was replaced | Signatures collected the usual way | Signatures collected through Void If Altered |
 |---|---|---|
